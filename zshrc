@@ -107,7 +107,7 @@ export LANG=en_US.UTF-8
 export VISUAL=nvim
 export EDITOR=nvim
 
-export JAVA_HOME=/opt/homebrew/opt/openjdk@21
+export JAVA_HOME=/opt/homebrew/opt/openjdk@25
 export PATH=$JAVA_HOME/bin:$PATH
 export CLASSPATH=""
 export CPPFLAGS="-I$JAVA_HOME/include"

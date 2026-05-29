@@ -1,6 +1,6 @@
 /* ページ内検索した時、若干画面が暗くなるのを防ぐ */
 /* https://www.naporitansushi.com/vivaldi-search-pages-not-dark-css/ */
-.find-in-page-wrapper:not(:empty)~.row-wrapper webview[style^="filter: brightness"] {
+.find-in-page-wrapper:not(:empty) ~ .row-wrapper webview[style*="brightness"] {
     filter: brightness(100%) !important;
 }
 

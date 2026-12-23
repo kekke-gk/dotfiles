@@ -4,3 +4,8 @@
     filter: brightness(100%) !important;
 }
 
+/* クリックできないツールバーボタンをさらに薄くする */
+.toolbar-mainbar > .button-toolbar > button:disabled {
+  opacity: 0.15 !important;
+}
+

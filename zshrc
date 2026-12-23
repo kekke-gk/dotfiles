@@ -3,8 +3,33 @@
 bindkey -e # emacs
 
 # Prompt
-PROMPT='[%n@%m]$ '
-RPROMPT='[%~]'
+export CONDA_CHANGEPS1=false
+export VIRTUAL_ENV_DISABLE_PROMPT=1
+
+# conda or venv(uv) env name
+py_env() {
+  # conda
+  if [[ -n "$CONDA_DEFAULT_ENV" ]]; then
+    echo "($CONDA_DEFAULT_ENV) "
+    return
+  fi
+
+  # venv (uv/python -m venv/virtualenv etc.)
+  if [[ -n "$VIRTUAL_ENV" ]]; then
+    echo "($VIRTUAL_ENV_PROMPT) "
+    return
+  fi
+}
+setopt prompt_subst
+
+# Prompt
+# PROMPT='[%n@%m]$ '
+# RPROMPT='[%~]'
+
+PROMPT='
+%F{magenta}$(py_env)%f%F{cyan}%D{%Y/%m/%d %H:%M:%S}%f [%F{blue}%~%f]
+[%F{green}%n%f@%F{red}%m%f]%F{yellow}$%f '
+
 SPROMPT="%{${fg[yellow]}%}%r is correct? [Yes, No, Abort, Edit]:%{${reset_color}%}"
 
 # home end delete
@@ -129,6 +154,12 @@ fi
 # haskell
 [ -f "/Users/kekke/.ghcup/env" ] && . "/Users/kekke/.ghcup/env" # ghcup-env
 
+reset_mouse_tracking() {
+  printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l'
+}
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd reset_mouse_tracking
+
 if [[ `tty` =~ .*pts.* && -z "$TMUX" && ! -z "$PS1" ]]; then
     ID="`tmux ls 2> /dev/null`"
     # if [[ -z "$ID" ]]; then
@@ -193,3 +224,13 @@ export LIBGS=/opt/homebrew/lib/libgs.dylib
 #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
 export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+
+# Added by Antigravity
+export PATH="/Users/kekke/.antigravity/antigravity/bin:$PATH"
+
+# Added by Antigravity IDE
+export PATH="/Users/kekke/.antigravity-ide/antigravity-ide/bin:$PATH"
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/kekke/.local/bin:$PATH"

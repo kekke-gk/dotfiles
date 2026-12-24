@@ -1,0 +1,13 @@
+karabiner
+.xinitrc.old
+{{ if ne .chezmoi.os "linux" }}
+.xinitrc
+.xprofile
+.Xmodmap
+.Xresources
+.Xresources.d
+.xscreensaver
+.uim.d
+.config/awesome
+.config/fontconfig
+{{ end }}

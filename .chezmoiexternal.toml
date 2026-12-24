@@ -1,0 +1,3 @@
+[".tmux/tmux-colors-solarized"]
+    type = "git-repo"
+    url = "https://github.com/seebi/tmux-colors-solarized.git"

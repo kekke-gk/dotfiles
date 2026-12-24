@@ -85,14 +85,15 @@ gaps.outer.top =        0
 gaps.outer.right =      0
 
 # Pin workspaces to monitors (Dvorak left hand: home row / bottom row)
-# A/O/E/U go to MF27X3AQS, or else to any monitor other than UG34W and the built-in one
+# A/O/E/U go to MF27X3AQS or DELL P2421DC, or else to any monitor
+# other than UG34W, DELL U2720Q and the built-in one
 # When no monitor matches, the workspace is not pinned
 # See: https://nikitabobko.github.io/AeroSpace/guide#assign-workspaces-to-monitors
 [workspace-to-monitor-force-assignment]
-    A = ['MF27X3AQS', '^(?!UG34W|Built-in)']
-    O = ['MF27X3AQS', '^(?!UG34W|Built-in)']
-    E = ['MF27X3AQS', '^(?!UG34W|Built-in)']
-    U = ['MF27X3AQS', '^(?!UG34W|Built-in)']
+    A = ['MF27X3AQS', 'DELL P2421DC', '^(?!UG34W|DELL U2720Q|Built-in)']
+    O = ['MF27X3AQS', 'DELL P2421DC', '^(?!UG34W|DELL U2720Q|Built-in)']
+    E = ['MF27X3AQS', 'DELL P2421DC', '^(?!UG34W|DELL U2720Q|Built-in)']
+    U = ['MF27X3AQS', 'DELL P2421DC', '^(?!UG34W|DELL U2720Q|Built-in)']
     Q = 'Built-in Retina Display'
     J = 'Built-in Retina Display'
     K = 'Built-in Retina Display'

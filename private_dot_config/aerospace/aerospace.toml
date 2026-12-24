@@ -188,6 +188,17 @@ gaps.outer.right =      0
     alt-shift-u = 'move-node-to-workspace U'
     alt-shift-x = 'move-node-to-workspace X'
 
+    # Previous/next workspace on the focused monitor, like macOS Spaces
+    # (macOS's own ctrl-left/right shortcuts must stay disabled in System Settings)
+    # 'workspace next' alone goes in alphabetical order, so pass the workspaces in key order,
+    # keeping only those on the focused monitor. Update both lists when adding a workspace
+    ctrl-left = '''exec-and-forget printf "%s\n" 1 2 3 4 5 6 7 8 9 A O E U Q J K X |
+        grep -Fx "$(aerospace list-workspaces --monitor focused)" |
+        aerospace workspace --stdin --wrap-around prev'''
+    ctrl-right = '''exec-and-forget printf "%s\n" 1 2 3 4 5 6 7 8 9 A O E U Q J K X |
+        grep -Fx "$(aerospace list-workspaces --monitor focused)" |
+        aerospace workspace --stdin --wrap-around next'''
+
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
     alt-tab = 'workspace-back-and-forth'
     # See: https://nikitabobko.github.io/AeroSpace/commands#move-workspace-to-monitor

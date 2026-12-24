@@ -1,0 +1,87 @@
+{
+    "title": "tmux prefix IME off",
+    "rules": [
+        {
+            "description": "tmux prefix (Ctrl+Y): turn IME off in terminals (for Dvorak)",
+            "manipulators": [
+                {
+                    "type": "basic",
+                    "from": {
+                        "key_code": "t",
+                        "modifiers": {
+                            "mandatory": [
+                                "control"
+                            ],
+                            "optional": [
+                                "caps_lock"
+                            ]
+                        }
+                    },
+                    "to": [
+                        {
+                            "key_code": "japanese_eisuu"
+                        },
+                        {
+                            "key_code": "y",
+                            "modifiers": [
+                                "left_control"
+                            ]
+                        }
+                    ],
+                    "conditions": [
+                        {
+                            "type": "frontmost_application_if",
+                            "bundle_identifiers": [
+                                "^com\\.mitchellh\\.ghostty$",
+                                "^com\\.googlecode\\.iterm2$",
+                                "^com\\.apple\\.Terminal$",
+                                "^dev\\.warp\\.Warp-Stable$"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "description": "tmux prefix (Ctrl+Y): turn IME off in terminals (for QWERTY)",
+            "manipulators": [
+                {
+                    "type": "basic",
+                    "from": {
+                        "key_code": "y",
+                        "modifiers": {
+                            "mandatory": [
+                                "control"
+                            ],
+                            "optional": [
+                                "caps_lock"
+                            ]
+                        }
+                    },
+                    "to": [
+                        {
+                            "key_code": "japanese_eisuu"
+                        },
+                        {
+                            "key_code": "y",
+                            "modifiers": [
+                                "left_control"
+                            ]
+                        }
+                    ],
+                    "conditions": [
+                        {
+                            "type": "frontmost_application_if",
+                            "bundle_identifiers": [
+                                "^com\\.mitchellh\\.ghostty$",
+                                "^com\\.googlecode\\.iterm2$",
+                                "^com\\.apple\\.Terminal$",
+                                "^dev\\.warp\\.Warp-Stable$"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

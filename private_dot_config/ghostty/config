@@ -1,0 +1,27 @@
+theme = iTerm2 Solarized Dark
+font-family = HackGen Console NF
+font-size = 19
+copy-on-select = clipboard
+scrollback-limit = 50000000
+bell-features = no-audio,no-system
+macos-titlebar-style = tabs
+window-padding-x = 8
+window-padding-y = 6
+# 左OptionキーをAltとして使用
+# macos-option-as-alt = left
+
+keybind = global:ctrl+alt+t=toggle_quick_terminal
+
+quick-terminal-position = bottom
+quick-terminal-size = 33%
+quick-terminal-screen = mouse
+quick-terminal-space-behavior = move
+
+shell-integration = detect
+shell-integration-features = ssh-env,ssh-terminfo,path
+
+# cursor-style = block
+
+confirm-close-surface = false
+
+keybind = shift+enter=text:\n

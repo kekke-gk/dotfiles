@@ -135,6 +135,12 @@ gaps.outer.right =      0
     alt-slash = 'layout tiles horizontal vertical'
     alt-comma = 'layout accordion horizontal vertical'
 
+    # Toggle all windows in the focused workspace between floating and tiling
+    # If any window is floating, tile them all; otherwise float them all
+    alt-f = '''exec-and-forget windows="$(aerospace list-windows --workspace focused --format "%{window-id} %{window-layout}")"
+        case "$windows" in *floating*) layout=tiling ;; *) layout=floating ;; esac
+        echo "$windows" | cut -d " " -f 1 | xargs -n1 aerospace layout "$layout" --window-id'''
+
     # See: https://nikitabobko.github.io/AeroSpace/commands#focus
     alt-d = 'focus left'
     alt-h = 'focus down'

@@ -141,6 +141,8 @@ gaps.outer.right =      0
     alt-f = '''exec-and-forget windows="$(aerospace list-windows --workspace focused --format "%{window-id} %{window-layout}")"
         case "$windows" in *floating*) layout=tiling ;; *) layout=floating ;; esac
         echo "$windows" | cut -d " " -f 1 | xargs -n1 aerospace layout "$layout" --window-id'''
+    # Toggle only the focused window between floating and tiling
+    alt-shift-f = 'layout floating tiling'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#focus
     alt-d = 'focus left'

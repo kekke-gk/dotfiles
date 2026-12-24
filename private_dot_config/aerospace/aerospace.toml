@@ -139,6 +139,9 @@ gaps.outer.right =      0
     alt-h = 'focus down'
     alt-t = 'focus up'
     alt-n = 'focus right'
+    # Cycle through the windows in the current workspace
+    alt-s = 'focus dfs-next --boundaries-action wrap-around-the-workspace'
+    alt-shift-s = 'focus dfs-prev --boundaries-action wrap-around-the-workspace'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#move
     alt-shift-d = 'move left'
